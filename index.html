@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Dorn portfolio</title>
+<meta name="claude:search" content="A one-page mechanical engineering portfolio website with a hero, five project case studies and contact details. Each project shows photos or CAD renders with the problem, what was done and the result. It looks like a clean engineering drawing sheet with orange accents and a drafted line drawing. Also called a design portfolio, engineering resume site or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#121416);--ink:light-dark(#1b1d1f,#eceae4);--mute:light-dark(#5b6168,#a4a9ae);--line:light-dark(#d6d6cf,#2c3135);--steel:light-dark(#2f5373,#8fb3d4);--acc:#e8590c;--panel:light-dark(#f0efe9,#1a1d20);--grid:light-dark(rgba(47,83,115,.08),rgba(143,179,212,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Barlow Condensed";font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;color:var(--mute);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,72px)}
+.hero p.role{font-size:clamp(19px,2vw,23px);color:var(--steel);font-weight:600;margin:10px 0 16px}
+.hero p{max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 26px;padding:0;list-style:none}
+.facts li b{display:block;font-family:"Barlow Condensed";font-size:34px;color:var(--acc);line-height:1}
+.facts li{font-size:14.5px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+svg.draw{width:100%;height:auto;color:var(--ink)}
+.proj{border-bottom:1px solid var(--line)}
+.proj:nth-of-type(even){background:var(--panel)}
+.tag{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:6px}
+.proj h2{font-size:clamp(32px,4vw,46px);margin-bottom:6px}
+.meta{color:var(--mute);font-size:15px;margin:0 0 22px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.gal .ph:first-child,.gal .ph:nth-child(2):last-child{grid-column:1/-1;aspect-ratio:16/9}
+.ph{aspect-ratio:4/3;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;color:var(--mute);font-size:14px;background:var(--bg)}
+.ph svg{width:30px;height:30px;margin-bottom:6px;color:var(--steel)}
+.gal .ph.img,.sub .ph.img,.ph.img{aspect-ratio:auto!important;display:block;margin:0;padding:0;border:0;background:none;text-align:start}.ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line)}.gal .ph.img:first-child img,.gal .ph.img:nth-child(2):last-child img,.sub .ph.img img{aspect-ratio:16/9}.ph figcaption{color:var(--mute);font-size:14px;padding-top:6px}
+.story h3{font-size:22px;color:var(--steel);margin:18px 0 4px}
+.story h3:first-child{margin-top:0}
+.story p{margin:0;max-width:62ch}
+.story ul{margin:4px 0 0;padding-left:20px}
+.res{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px;padding-top:16px;border-top:2px solid var(--ink)}
+.res div b{display:block;font-family:"Barlow Condensed";font-size:38px;color:var(--acc);line-height:1}
+.res div{font-size:14.5px;color:var(--mute);max-width:16ch}
+.sub{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.sub article{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.sub h3{font-size:24px;margin-bottom:6px}
+.sub p{margin:0 0 12px}
+.sub .ph{aspect-ratio:16/9}
+.sub{grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.sub article:not(.wide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:28px;align-content:start}.sub article:not(.wide)>.ph{grid-column:2;grid-row:1/span 3}.sub article:not(.wide)>h3,.sub article:not(.wide)>p{grid-column:1}}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.sub .pair .ph.img img{aspect-ratio:1584/1224}
+.pend{display:inline-block;font-size:13.5px;color:var(--acc);border:1px solid var(--acc);padding:1px 8px;margin-bottom:8px}
+.skills .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.skills h2{font-size:30px;margin-bottom:10px}
+.skills ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{border:1px solid var(--line);padding:4px 12px;font-size:15px}
+footer{background:#1b1d1f;color:#eceae4}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline}
+footer h2{font-size:36px;margin-right:auto}
+footer a{color:#ffb38a}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@page{size:11in 8.5in;margin:0}
+@media print{:root{color-scheme:dark}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:13px;line-height:1.45}nav{display:none}a{text-decoration:none}
+html,body{background:var(--bg)}.band{padding:0.4in 0.5in}.hero{min-height:8.5in;display:flex;align-items:center;border:0}.hero .wrap{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}.hero h1{font-size:54px}
+.proj,.skills{break-before:page}.proj,.proj:nth-of-type(even){background:none;border:0}.cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:28px}.proj h2{font-size:32px}.meta{margin-bottom:12px}.tag{font-size:13px}
+.story h3{font-size:17px;margin-top:10px}.story ul{padding-left:16px}.res{margin-top:12px;padding-top:10px}.res div b{font-size:28px}.res div{font-size:12px}.ph figcaption{font-size:11px;padding-top:3px}
+.gal{gap:8px}.sub{break-before:page;margin-top:0;gap:14px}.sub article{break-inside:avoid;padding:14px}.sub article:not(.wide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:24px;align-content:start}.sub article:not(.wide)>.ph{grid-column:2;grid-row:1/span 3;width:85%}.sub article:not(.wide)>h3,.sub article:not(.wide)>p{grid-column:1}.pair{grid-template-columns:1fr 1fr;width:78%}.sub h3{font-size:20px}
+.skills .wrap{gap:20px}.skills li{font-size:12px}footer{margin:24px 0.5in 0;padding:20px 0.3in!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Anthony Dorn</b><span class="links" style="display:contents"><a href="#rep">REP Fitness</a><a href="#robosub">RoboSub</a><a href="#fsae">Formula SAE</a><a href="#vehicle">Drill vehicle</a><a href="#engine">Steam engine</a></span><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+<div>
+<h1>Anthony Dorn</h1>
+<p class="role">Mechanical engineering student, CU Boulder · Certified SOLIDWORKS Design Associate</p>
+<p>I turn ideas into hardware, from the first CAD sketch to a tested prototype ready for production. At REP Fitness I'm the lead engineer on a new weight sled and take fitness equipment from first sketch through prototypes, FEA and manufacturer handoff. On CU Boulder's RoboSub and Formula SAE teams I design, analyze and machine hardware that has to survive competition.</p>
+<ul class="facts">
+<li><b>200+</b>components modeled and drawn at REP</li>
+<li><b>Lead Engineer</b>on a new REP weight sled</li>
+<li><b>3.4%</b>chassis weight cut from FEA</li>
+</ul>
+<div class="btns"><a class="btn p" href="#rep">See my work</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/anthony-dorn-969ba9355/">LinkedIn</a></div>
+</div>
+<svg class="draw" viewBox="0 0 520 400" role="img" aria-label="Line drawing of a machined bracket with dimension lines and a drawing title block">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+<path d="M120 250 L260 320 L420 240 L280 170 Z" fill="var(--panel)"/>
+<path d="M120 250 L120 280 L260 350 L260 320"/><path d="M260 350 L420 270 L420 240"/>
+<path d="M280 170 L280 90 L320 70 L320 150" fill="var(--bg)"/>
+<path d="M320 70 L420 120 L420 240 L320 190 Z" fill="var(--panel)"/>
+<path d="M280 90 L380 140 L380 220" />
+<ellipse cx="370" cy="150" rx="16" ry="22" transform="rotate(-27 370 150)" stroke="var(--acc)" stroke-width="2.5"/>
+<ellipse cx="190" cy="255" rx="20" ry="11" stroke="var(--acc)" stroke-width="2.5"/>
+<ellipse cx="300" cy="275" rx="20" ry="11" stroke="var(--acc)" stroke-width="2.5"/>
+</g>
+<g stroke="currentColor" stroke-width="1" fill="none" opacity=".75">
+<path d="M120 290 L120 330"/><path d="M260 360 L260 380"/>
+<path d="M124 318 L256 378" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<path d="M430 120 L470 120"/><path d="M430 240 L470 240"/>
+<path d="M460 124 L460 236" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<path d="M386 132 L440 80"/>
+</g>
+<g fill="currentColor" font-family="Barlow, sans-serif" font-size="14">
+<text x="150" y="368" transform="rotate(25 150 368)">6.00 ±.01</text>
+<text x="468" y="185">3.50</text>
+<text x="442" y="76">Ø.75 THRU</text>
+</g>
+<g font-family="Barlow, sans-serif" font-size="12" fill="var(--mute)">
+<rect x="14" y="14" width="190" height="64" fill="none" stroke="var(--line)"/>
+<path d="M14 40 H204 M110 40 V78" stroke="var(--line)"/>
+<text x="22" y="32" fill="currentColor" font-weight="600">A. DORN · ENGINEERING PORTFOLIO</text>
+<text x="22" y="58">Material</text><text x="22" y="72" fill="currentColor">6061-T6</text>
+<text x="118" y="58">Sheet</text><text x="118" y="72" fill="currentColor">1 of 1</text>
+</g>
+</svg>
+</div></header>
+
+<main id="projects"></main>
+
+<section class="skills band"><div class="wrap">
+<div><h2>Design And Analysis</h2><ul><li>SolidWorks 3D modeling</li><li>Engineering drawings and tolerancing</li><li>SolidWorks FEA</li><li>Design for manufacturing</li><li>MATLAB</li><li>C++</li><li>Excel</li></ul></div>
+<div><h2>Shop</h2><ul><li>CNC machining</li><li>Lathe</li><li>Drill press</li><li>Plasma cutting</li><li>Welding</li><li>Prototyping</li></ul></div>
+<div><h2>Education</h2><p style="margin:0">B.S. Mechanical Engineering, University of Colorado Boulder, expected May 2028. Dean's List Spring 2025. Chancellor's Achievement Scholarship. Coursework in component design, mechanics of solids, thermodynamics, materials, fluids and dynamics.</p></div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+<h2>Looking For A Summer 2027 Internship</h2>
+<span>anthony.dorn@colorado.edu</span>
+<span>(312) 956-8004</span>
+<span>Chicago, Illinois</span>
+<a href="https://www.linkedin.com/in/anthony-dorn-969ba9355/">LinkedIn</a>
+</div></footer>
+
+<script>
+{
+const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+const ph=s=>typeof s==='string'?`<div class="ph">${cam}<span>${s}</span></div>`:`<figure class="ph img"><img src="${s.src}" alt="${s.alt}"${s.fit?` style="object-fit:${s.fit};object-position:${s.pos||'50% 50%'}"`:''}><figcaption>${s.cap}</figcaption></figure>`;
+const P=[
+{id:'rep',tag:'Internship · REP Fitness, Westminster CO · June 2026 to present',title:'Weight Sled With Built-In Vertical Storage',meta:'Lead engineer · SolidWorks, FEA, overseas manufacturing',
+photos:[{src:'img/sled-cad.png',alt:'SolidWorks model of the REP weight sled with four weight horns and a center push post',cap:'Final sled CAD'},{src:'img/sled-upright.png',alt:'SolidWorks model of the sled stood upright with its horns clipped in for vertical storage',cap:'Upright for storage'},{src:'img/sled-fea.png',alt:'SolidWorks FEA stress plot of the sled, with the highest stress shown in red near the base of the handles',cap:'FEA at the ISO certification load'}],
+problem:'Weight sleds like the ones used in HYROX and in most gyms take up a lot of floor space and have no good way to be stored. REP wanted a sled that matches the HYROX sled\u2019s weight but stands upright or against a wall when it\u2019s not in use.',
+did:['Lead engineer on the project, from concept through the first full prototype','Designed integrated vertical storage so the sled can stand upright or lean against a wall, dramatically reducing its footprint','Matching the HYROX sled\u2019s weight meant thinner handle walls, so I ran SolidWorks FEA at the maximum load required for ISO certification at our chosen weight limit to confirm the handle still carries every load, reaching the 3.75 safety factor the standard calls for','Working with a manufacturer in China on the first full prototype and the production quote'],
+res:[['Lead','engineer on the project'],['3.75','safety factor at the ISO certification load'],['Sept 2027','planned launch']],
+sub:[
+{h:'Cable Attachment, Concept To Production',p:'Took a cable attachment from concept to production on my own: four prototype iterations over three months, built with CNC machining, plasma cutting and welding, checked with SolidWorks FEA and finalized directly with the manufacturer.',photo:{src:'img/cable-attachment.png',alt:'SolidWorks model of a long slotted steel cable attachment bar with a swivel eye at the center',cap:'Cable attachment CAD'}},
+{h:'200+ Components',p:'CAD models and manufacturing drawings for more than 200 components, used by REP\u2019s product development and manufacturing teams.',wide:1,photos:[{src:'img/sled-drawing-1.jpg',alt:'Manufacturing drawing of the four-post sled welded assembly, top and side views with overall dimensions',cap:'Sled welded assembly drawing, sheet 1: views and dimensions'},{src:'img/sled-drawing-2.jpg',alt:'Exploded view of the sled welded assembly with 16 numbered parts and a bill of materials',cap:'Sheet 2: exploded view and bill of materials'}]}]},
+{id:'robosub',tag:'Student team · CU Boulder RoboSub · August 2025 to present',title:'Precision Release System For An Underwater ROV',meta:'Mechanical team member · SolidWorks, 3D printing, servo actuation',
+photos:[{src:'img/robosub-cad.png',alt:'SolidWorks model of the servo-driven release system with its green latch',cap:'Final SolidWorks model'},{src:'img/robosub-sketch.jpg',alt:'Hand sketch of the release system showing the servo, object housing and latch with dimensions',cap:'Original concept sketch'},{src:'img/robosub-rov.png',alt:'The CU Boulder RoboSub ROV under water in a pool',cap:'The ROV in the water'}],
+problem:'For the RoboNation RoboSub competition, the ROV had to drop a small metal ball on command while working under water at depth.',
+did:['Designed a servo-driven latch in SolidWorks that holds the ball and releases it on command','3D printed the parts in PLA and sealed the components with a thin coat of glue to keep water out, leaving the ball chamber free to flood since water there does no harm','Built it to work at depths of up to 15 feet','Worked with the electrical and software teams in biweekly meetings to integrate it with the vehicle','Also designed and machined frame parts, thruster mounts, camera mounts and the projectile launcher'],
+res:[['15 ft','rated operating depth'],['On cue','released as planned at RoboNation 2026']]},
+{id:'fsae',tag:'Student team · CU Boulder Racing Formula SAE · September 2025 to present',title:'Chassis FEA For A Lighter Frame',meta:'Chassis team member · SolidWorks FEA, hand calculations',
+photos:[{src:'img/fsae-car-28.jpg',alt:'CU Boulder Formula SAE car number 28 driving toward the camera',cap:'CU Boulder Racing car 28',fit:'cover',pos:'50% 42%'},{src:'img/fsae-car-117.jpg',alt:'CU Boulder Formula SAE car number 117 on a road course',cap:'CU Boulder Racing car 117',fit:'cover'}],
+problem:'The chassis had to get lighter without losing the strength it needs at the joints where suspension, powertrain and aero parts mount.',
+did:['Ran finite element analysis on every joint of the chassis','Used the results to remove gussets and supports the loads did not need','Calculated more than 100 shear and buckling forces at the chassis joints and mounted components','Met biweekly with the suspension, aerodynamics and powertrain teams to integrate their parts'],
+res:[['3.4%','chassis weight reduction'],['100+','joint forces calculated']]},
+{id:'vehicle',tag:'Class project · CU Boulder · Fall 2026',title:'Drill-Powered Vehicle',meta:'Steel frame · CNC machining, drivetrain integration',
+photos:[{src:'img/vehicle-cad.png',alt:'SolidWorks model of the full drill-powered tricycle with labeled front fork, front frame, drill plate and drivetrain',cap:'Full vehicle CAD'},{src:'img/vehicle-finished.jpg',alt:'The finished red drill-powered tricycle parked on grass',cap:'The finished vehicle',fit:'cover'},{src:'img/vehicle-frame-cad.png',alt:'SolidWorks model of the steel frame without wheels',cap:'Frame CAD'}],
+problem:'Build a vehicle powered by a hand drill that can complete the most laps in a timed endurance race against the rest of the class.',
+did:['Designed and CNC-machined a steel frame from scratch, using only 50% pre-manufactured materials','Fit a repurposed bicycle gear train into the frame, geared at roughly 5:1 so the drill trades speed for the torque to keep the vehicle moving','Won the class race, completing 12.5 laps in 30 minutes'],
+res:[['1st','place in the class race'],['12.5','laps in 30 minutes'],['~5:1','gear reduction']]},
+{id:'engine',tag:'Class project · CU Boulder · January to May 2026',title:'Wobbler Steam Engine',meta:'Aluminum and epoxy · SolidWorks, engineering drawings, lathe, drill press, CNC',
+photos:[{src:'img/engine-cad.png',alt:'Transparent SolidWorks model of the wobbler steam engine showing the flywheel, oscillating cylinder, spring pivot and base',cap:'Full engine CAD'},{src:'img/engine-cylinder-drawing.png',alt:'Manufacturing drawing of the engine cylinder with dimensions, tolerances and title block',cap:'Cylinder drawing with tolerances'}],
+problem:'Design and build a working, handheld-size wobbler steam engine from aluminum and epoxy, then compete against the class for performance.',
+did:['Modeled the full engine in SolidWorks','Made drawings with the dimensions and tolerances needed to machine every part','Machined the components on lathes, drill presses and other CNC machines','The piston and cylinder were the hardest parts, because their fit left very little room for error'],
+res:[['3rd','place in class-wide competition'],['3.2 psi','running pressure']]}
+];
+document.getElementById('projects').innerHTML=P.map(p=>`
+<section class="proj band" id="${p.id}"><div class="wrap">
+<div class="tag">${p.tag}</div><h2>${p.title}</h2><p class="meta">${p.meta}</p>
+<div class="cols">
+<div class="gal">${p.photos.map(ph).join('')}</div>
+<div class="story"><h3>The problem</h3><p>${p.problem}</p><h3>What I did</h3><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul>
+<div class="res">${p.res.map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('')}</div></div>
+</div>
+${p.sub?`<div class="sub">${p.sub.map(s=>`<article${s.wide?' class="wide"':''}>${s.pend?'<span class="pend">Details coming</span>':''}<h3>${s.h}</h3><p>${s.p}</p>${s.photos?`<div class="pair">${s.photos.map(ph).join('')}</div>`:ph(s.photo)}</article>`).join('')}</div>`:''}
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>
